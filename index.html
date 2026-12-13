@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Studio — AI Web Preview</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0 32px;
+    }
+    .logo { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .logo span { color: var(--accent-2); }
+    .badge {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18); border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #c7d2fe; font-size: 0.8rem; font-weight: 600; margin-bottom: 16px;
+    }
+    .hero { text-align: center; padding: 28px 0 40px; }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 16px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #a5b4fc, #38bdf8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 580px; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem;
+    }
+    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 22px; border-radius: 12px; border: none; font-weight: 600;
+      cursor: pointer; font-size: 0.95rem; transition: transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px; margin-top: 24px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px; backdrop-filter: blur(12px);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .status-banner {
+      margin-top: 24px; padding: 14px 18px; border-radius: 12px;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd; font-size: 0.9rem; display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo">Nova<span>Studio</span></div>
+      <button class="btn btn-secondary" onclick="showNotice('Sample interactive preview active!')">Live Demo</button>
+    </nav>
+    <section class="hero">
+      <div class="badge">AI Website Builder Starter</div>
+      <h1>Build <span class="gradient-text">anything on the web</span> from a single prompt.</h1>
+      <p>Type an idea below or tap a starter preset to generate a custom responsive website powered by Gemini.</p>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="showNotice('Describe your site in the prompt bar below to generate with Gemini!')">Try Interactive Action</button>
+        <button class="btn btn-secondary" onclick="toggleThemeAccent()">Switch Accent</button>
+      </div>
+      <div id="notice" class="status-banner"></div>
+    </section>
+    <section class="grid">
+      <div class="card">
+        <h3>Live Preview</h3>
+        <p>Inspect desktop and mobile layouts directly inside your Android device with interactive JavaScript.</p>
+      </div>
+      <div class="card">
+        <h3>Iterate Instantly</h3>
+        <p>Ask AI to change colors, add pricing tables, or rewrite sections in natural language.</p>
+      </div>
+      <div class="card">
+        <h3>Export HTML</h3>
+        <p>Copy or export your standalone index.html file anywhere with one tap.</p>
+      </div>
+    </section>
+  </div>
+  <script>
+    let alt = false;
+    function showNotice(msg) {
+      const el = document.getElementById('notice');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+    function toggleThemeAccent() {
+      alt = !alt;
+      document.documentElement.style.setProperty('--accent', alt ? '#10b981' : '#6366f1');
+      document.documentElement.style.setProperty('--accent-2', alt ? '#22d3ee' : '#38bdf8');
+      showNotice(alt ? 'Switched accent to Emerald Cyan!' : 'Switched accent back to Indigo Sky!');
+    }
+  </script>
+</body>
+</html>
